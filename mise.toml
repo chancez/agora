@@ -30,6 +30,7 @@ depends = ["build"]
 # the rename is kept because it is atomic and because that failure is silent and catastrophic on the
 # occasions it does happen, not because it was seen here.
 run = """
+#!/bin/bash
 set -euo pipefail
 prefix="${PREFIX:-$HOME/.local}"
 bindir="$prefix/bin"
@@ -60,6 +61,7 @@ description = "Remove agora from PREFIX (default ~/.local)"
 # each holds its own inode, and it leaves the database and every channel in it untouched: this
 # uninstalls the tool, not the record.
 run = """
+#!/bin/bash
 set -euo pipefail
 prefix="${PREFIX:-$HOME/.local}"
 target="$prefix/bin/agora"
